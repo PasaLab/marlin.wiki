@@ -77,4 +77,4 @@ Below is the result:
 
 The performance above of using Saury can still be promoted as we haven't tuning Spark well, and more experiments need to be done.
 
-If Spark using Saury cannot load native linear algebra library successfully, which means use java to compute instead, the spending time in multiply two 10000 by 10000 matrices is flexible according to the split block num, if we set it as `10`, the time is 600s, which is still much less than local Java condition.    
+If Spark using Saury cannot load native linear algebra library successfully, which means use java to compute instead, the spending time in multiply two 10000 by 10000 matrices is flexible according to the split block num, if we set it as `10`, the time is 400s, which is still much less than local Java condition.    
