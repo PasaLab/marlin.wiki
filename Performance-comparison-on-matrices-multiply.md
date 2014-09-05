@@ -1,4 +1,3 @@
-
 This post records the content we conclude in our experiments
 ##Experiments Environment
 	Spark 1.0.1 standalone cluster：
@@ -52,7 +51,7 @@ Below is the result:
 	</tr>
 	<tr>
 		<td>Spark using Saury</td>
-        <td>100s</td>
+                <td>150s</td>
 		<td>300s</td>
 		<td>540s</td>
 		<td>709s</td>
