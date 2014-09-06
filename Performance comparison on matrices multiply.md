@@ -34,7 +34,7 @@ Elements in each row of matrix is a random float number from 0 to 5, both martri
 	</tr>
 </table>
 
-##Experiments Result
+##Experimental Results
 As we know, Spark use [breeze](https://github.com/scalanlp/breeze/) as its linear algebra library, while breeze use [netlib-jave](https://github.com/fommil/netlib-java) to load native linear algebra library to compute operations. The performance between Java and native linear algebra library (e.g BLAS) is significant. Here we compare three conditions: Spark using our [Saury](https://github.com/PasaLab/saury/) to multiply the two matrices, breeze locally on a worker multiply the two matrices, Java locally on a worker multiply the two matrices. The former two conodition successfully load native BLAS, while the later one just use JVM.
 You can find steps [here](https://github.com/PasaLab/saury/wiki/How-to-load-native-linear-algebra-library) how to load native linear algebra library.
 
@@ -75,6 +75,6 @@ Below is the result:
 	</tr>
 </table>
 
-The performance above of using Saury can still be promoted as we haven't tuning Spark yet, and more experiments will be done.
+The performance above from using Saury can be further improved as we haven't tuned Spark well.
 
-If Spark using Saury cannot load native linear algebra library successfully, which means use java to compute instead, the spending time in multiply two 10000 by 10000 matrices is flexible according to the split block num, if we set it as `10`, the time is 400s, which is still much less than local Java condition.    
+When using Saury, if Spark cannot load native linear algebra library successfully, local Java will be used to compute instead. The execution time in multiplying two matrices of 10000 by 10000 will vary depending on the number of split blocks. If we set the number to `10`, the execution time will be 400s. This result is much faster than the local Java.   
