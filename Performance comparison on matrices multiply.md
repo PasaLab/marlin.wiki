@@ -50,7 +50,8 @@ Below is the result:
 		<td><b>each matrix size:30000 by 30000</b></td>
 	</tr>
 	<tr>
-		<td>Saury(with BLAS)</td>
+		<td>Saury
+                (with BLAS)</td>
                 <td>150s</td>
 		<td>300s</td>
 		<td>540s</td>
@@ -58,7 +59,8 @@ Below is the result:
 		<td>1260s</td>
 	</tr>
 	<tr>
-		<td>Single-Node Breeze(with BLAS)</td>
+		<td>Single-Node 
+                   Breeze(with BLAS)</td>
         <td>240s</td>
 		<td>920s</td>
 		<td>2220s</td>
@@ -66,7 +68,8 @@ Below is the result:
 		<td>NA(out of memory)</td>
 	</tr>
 	<tr>
-		<td>Single-Node Java Implementation</td>
+		<td>Single-Node 
+                Java Implementation</td>
         <td>1560s</td>
 		<td>NA</td>
 		<td>NA</td>
