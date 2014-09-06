@@ -52,9 +52,9 @@ Below is the result:
 	<tr>
 		<td>Saury (with BLAS)</td>
                 <td>150s</td>
-		<td>300s</td>
-		<td>540s</td>
-		<td>709s</td>
+		<td>290s</td>
+		<td>450s</td>
+		<td>681s</td>
 		<td>1260s</td>
 	</tr>
 	<tr>
@@ -76,5 +76,7 @@ Below is the result:
 </table>
 
 The performance above from using Saury can be further improved as we haven't tuned Spark well.
+
+The argument `<block num>` hava a influence on the performance, if this value is big, which means the original matrix split into more submatrices, more small submatrices would do the multiplication operation in every executor, and the value of  `Shuffle Read`,  `Shuffle Write` during the Application stages is big. After some more experiments recently, this argument bigger, the experimental result maynot be better or worser absolutely. We have update some results above and try to explain it theoretically.
 
 When using Saury, if Spark cannot load native linear algebra library successfully, local Java will be used to compute instead. The execution time in multiplying two matrices of 10000 by 10000 will vary depending on the number of split blocks. If we set the number to `10`, the execution time will be 400s. This result is much faster than the local Java.   
