@@ -50,7 +50,7 @@ Below is the result:
 		<td><b>each matrix size:30000 by 30000</b></td>
 	</tr>
 	<tr>
-		<td>Spark using Saury</td>
+		<td>Saury(with BLAS)</td>
                 <td>150s</td>
 		<td>300s</td>
 		<td>540s</td>
@@ -58,7 +58,7 @@ Below is the result:
 		<td>1260s</td>
 	</tr>
 	<tr>
-		<td>Breeze with BLAS</td>
+		<td>Single-Node Breeze(with BLAS)</td>
         <td>240s</td>
 		<td>920s</td>
 		<td>2220s</td>
@@ -66,7 +66,7 @@ Below is the result:
 		<td>NA(out of memory)</td>
 	</tr>
 	<tr>
-		<td>Java</td>
+		<td>Single-Node Java Implementation</td>
         <td>1560s</td>
 		<td>NA</td>
 		<td>NA</td>
@@ -75,6 +75,6 @@ Below is the result:
 	</tr>
 </table>
 
-The performance above of using Saury can still be promoted as we haven't tuning Spark well, and more experiments need to be done.
+The performance above of using Saury can still be promoted as we haven't tuning Spark yet, and more experiments will be done.
 
 If Spark using Saury cannot load native linear algebra library successfully, which means use java to compute instead, the spending time in multiply two 10000 by 10000 matrices is flexible according to the split block num, if we set it as `10`, the time is 400s, which is still much less than local Java condition.    
