@@ -2,7 +2,7 @@ This post records the content we conclude in our experiments
 ##Experiments Environment
 	Spark 1.0.1 standalone cluster：
         1 Master. CPU: Intel(R) 6-Core Xeon(R) X5660 2.80GHz, Memory: 32GB
-        17 Workers. CPU: Intel(R) Quad Core E5620 Xeon(R) 2.4Ghz , Memory: 18GB 
+        17 Workers. CPU: Intel(R) Quad Core E5620 Xeon(R) 2.4Ghz , Memory: 24GB 
 	Hadoop 2.3.0      
 
 ##Experiments Data
