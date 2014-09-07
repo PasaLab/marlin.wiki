@@ -32,6 +32,10 @@ Elements in each row of matrix is a random float number from 0 to 5, both martri
 		<td>30000 by 30000 </td>
         <td>15.08GB</td>
 	</tr>
+        <tr>
+            <td>35000 by 35000</td>
+            <td>20.54GB</td>
+        </tr>
 </table>
 
 ##Experimental Results
@@ -48,6 +52,7 @@ Below is the result:
 		<td><b>each matrix size:20000 by 20000</b></td>
 		<td><b>each matrix size:25000 by 25000</b></td>
 		<td><b>each matrix size:30000 by 30000</b></td>
+                <td><b>each matrix size:35000 by 35000</b></td>
 	</tr>
 	<tr>
 		<td>Saury (with BLAS)</td>
@@ -56,6 +61,7 @@ Below is the result:
 		<td>450s</td>
 		<td>681s</td>
 		<td>1260s</td>
+                <td>1707s</td>
 	</tr>
 	<tr>
 		<td>Single-Node Breeze(with BLAS)</td>
@@ -64,6 +70,7 @@ Below is the result:
 		<td>2220s</td>
 		<td>4365s</td>
 		<td>NA(out of memory)</td>
+                <td>NA</td>
 	</tr>
 	<tr>
 		<td>Single-Node Java </td>
@@ -72,6 +79,7 @@ Below is the result:
 		<td>NA</td>
 		<td>NA</td>
 		<td>NA</td>
+                <td>NA</td>
 	</tr>
 </table>
 
