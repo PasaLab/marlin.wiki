@@ -1,6 +1,6 @@
 The algorithm we use in the two large distributed matrices multiplication refers to the HAMA 0.1, [here](http://wiki.apache.org/hama/Algorithms) you can find more about the algorithm.
 
-Basically, the algorithm is to split a large matrix into smaller ones, and after multiply these submatrices, comine them together.
+Basically, the algorithm is to split a large matrix into smaller ones, and after multiply these submatrices, combine them together.
 
 It's MapReduce version interpretation can be seen below:
 
