@@ -56,8 +56,8 @@ Below is the result:
 	</tr>
 	<tr>
 		<td>Saury (with BLAS)</td>
-                <td>150s</td>
-		<td>290s</td>
+                <td>70s</td>
+		<td>180s</td>
 		<td>450s</td>
 		<td>681s</td>
 		<td>1260s</td>
@@ -83,7 +83,9 @@ Below is the result:
 	</tr>
 </table>
 
-The performance above from using Saury can be further improved as we haven't tuned Spark well.
+The performance above from using Saury can be further improved as we haven't tuned Spark well, we will update them as more experiments are done.
+
+When you load IndexMatrix from files, we strongly suggest you set `spark.default.parallelism` according to your environment to make sure every executor has 2 or 3 more tasks, especially when doing no so large matrices multiplication.
 
 The argument `<block num>` hava a influence on the performance, if this value is big, which means the original matrix split into more submatrices, more small submatrices would do the multiplication operation in every executor, and the value of  `Shuffle Read`,  `Shuffle Write` during the Application stages is big. After some more experiments recently, this argument bigger, the experimental result maynot be better or worser absolutely. We have update some results above and try to explain it theoretically.
 
