@@ -56,12 +56,12 @@ Below is the result:
 	</tr>
 	<tr>
 		<td>Saury (with BLAS)</td>
-                <td>70s</td>
-		<td>180s</td>
-		<td>450s</td>
-		<td>681s</td>
-		<td>1260s</td>
-                <td>1707s</td>
+                <td>50s</td>
+		<td>131s</td>
+		<td>243s</td>
+		<td>434s</td>
+		<td>672s</td>
+                <td>1152s</td>
 	</tr>
 	<tr>
 		<td>Single-Node Breeze(with BLAS)</td>
@@ -85,8 +85,8 @@ Below is the result:
 
 The performance above from using Saury can be further improved as we haven't tuned Spark well, we will update them as more experiments are done.
 
-When you load IndexMatrix from files, we strongly suggest you set `spark.default.parallelism` according to your environment to make sure every executor has 2 or 3 more tasks, especially when doing no so large matrices multiplication.
+When you load IndexMatrix from files, we strongly suggest you set `spark.default.parallelism` according to your environment to make sure every executor has 3 or 4 more tasks, especially when doing no so large matrices multiplication.
 
-The argument `<block num>` hava a influence on the performance, if this value is big, which means the original matrix split into more submatrices, more small submatrices would do the multiplication operation in every executor, and the value of  `Shuffle Read`,  `Shuffle Write` during the Application stages is big. After some more experiments recently, this argument bigger, the experimental result maynot be better or worser absolutely. We have update some results above and try to explain it theoretically.
+The argument `<block num>` hava a influence on the performance, if this value is big, which means the original matrix split into more submatrices, more small submatrices would do the multiplication operation in every executor, and the value of  `Shuffle Read`,  `Shuffle Write` during the Application stages is big. After some more experiments recently, we suggest you to set this argument small, but if the submatrix every worker get is too large, it may loss connect to BlockManagerMaster.
 
 When using Saury, if Spark cannot load native linear algebra library successfully, local Java will be used to compute instead. The execution time in multiplying two matrices of 10000 by 10000 will vary depending on the number of split blocks. If we set the number to `10`, the execution time will be 400s. This result is much faster than the local Java.   
