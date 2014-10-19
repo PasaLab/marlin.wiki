@@ -1,4 +1,6 @@
-The algorithm we use in the two large distributed matrices multiplication refers to the HAMA 0.1, [here](http://wiki.apache.org/hama/Algorithms) you can find more about the algorithm.
+The algorithm we use in the two large distributed matrices multiplication has three aproaches.
+
+* The first one refers to the HAMA 0.1, [here](http://wiki.apache.org/hama/Algorithms) you can find more about the algorithm.
 
 Basically, the algorithm is to split a large matrix into smaller ones, and after multiply these submatrices, combine them together.
 
@@ -32,3 +34,6 @@ Each row has a two sub matrices of a(i, k) and b(k, j) so that minimized data mo
  	- c[i][k] += multiplied blocks
 
 We transform these two steps into Spark.
+
+* We refer to the CARMA algorithm, and redesign another algorithm.
+* The last one is based on the idea that broadcasts one of the matrices, and split another matrix into blocks.
