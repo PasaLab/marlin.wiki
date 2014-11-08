@@ -34,6 +34,10 @@ Compared to other numerical computing environments, Marlin matrices default to c
         <td>Blockmatrix creation from text file</td>
 		<td>MTUtils.loadBlockMatrixFile(sc, path)</td>
 	</tr>
+	<tr>
+        <td>DenseVecMatrix creation from sequence file</td>
+		<td>MTUtils.loadMatrixSeqFile(sc, path)</td>
+	</tr>
 </table>
 
 API `randomDenVecMatrix` default gengerates elements from 0 to 1 in uniform distribution, if you want to gengerate elemnts value with different range, you can use code below
@@ -118,6 +122,10 @@ Currently, these APIs are only suporrted in `DenseVecMatrix` type, parameters `s
     <tr>
         <td>Save the matrix to hdfs in text format</td>
         <td>saveToFileSystem(path)</td>
+	</tr>
+ 	<tr>
+        <td>Save the matrix to hdfs in SequenceFile format</td>
+        <td>saveSequenceFile(path)</td>
 	</tr>
 </table>
 
