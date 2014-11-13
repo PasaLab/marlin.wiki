@@ -39,7 +39,7 @@ Elements in each row of matrix is a random float number from 0 to 5, both martri
 </table>
 
 ##Experimental Results
-As we know, Spark use [breeze](https://github.com/scalanlp/breeze/) as its linear algebra library, while breeze use [netlib-jave](https://github.com/fommil/netlib-java) to load native linear algebra library to compute operations. The performance between Java and native linear algebra library (e.g BLAS) is significant. Here we compare three conditions: Spark using our [marlinhttps://github.com/PasaLab/marlin/) to multiply the two matrices, breeze locally on a worker multiply the two matrices, Java locally on a worker multiply the two matrices. The former two conodition successfully load native BLAS, while the later one just use JVM.
+As we know, Spark use [breeze](https://github.com/scalanlp/breeze/) as its linear algebra library, while breeze use [netlib-jave](https://github.com/fommil/netlib-java) to load native linear algebra library to compute operations. The performance between Java and native linear algebra library (e.g BLAS) is significant. Here we compare three conditions: Spark using our [marlin](https://github.com/PasaLab/marlin/) to multiply the two matrices, breeze locally on a worker multiply the two matrices, Java locally on a worker multiply the two matrices. The former two conodition successfully load native BLAS, while the later one just use JVM.
 You can find steps [here](https://github.com/PasaLab/marlin/wiki/How-to-load-native-linear-algebra-library) how to load native linear algebra library.
 
 Below is the result:
@@ -83,10 +83,7 @@ Below is the result:
 	</tr>
 </table>
 
-The performance above from using Marlin can be further improved as we haven't tuned Spark well, we will update them as more experiments are done.
 
-When you load IndexMatrix from files, we strongly suggest you set `spark.default.parallelism` according to your environment to make sure every executor has 3 or 4 more tasks, especially when doing no so large matrices multiplication.
+When you load DenseVecMatrix from files, we strongly suggest you set `spark.default.parallelism` according to your environment to make sure every executor has 2 or 3 more tasks, especially when doing no so large matrices multiplication.
 
-The argument `<block num>` hava a influence on the performance, if this value is big, which means the original matrix split into more submatrices, more small submatrices would do the multiplication operation in every executor, and the value of  `Shuffle Read`,  `Shuffle Write` during the Application stages is big. After some more experiments recently, we suggest you to set this argument small. But if the dimensions of submatrix every worker get are too large, thus resulting in a heavy load, the worker may lose connect to BlockManagerMaster which casues some tasks fail.
-
-When using Marlin, if Spark cannot load native linear algebra library successfully, local Java will be used to compute instead. The execution time in multiplying two matrices of 10000 by 10000 will vary depending on the number of split blocks. If we set the number to `10`, the execution time will be 400s. This result is much faster than the local Java.   
+When using Marlin, if Spark cannot load native linear algebra library successfully, local Java will be used to compute instead. 
