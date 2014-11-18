@@ -6,7 +6,7 @@ This post records the content we conclude in our experiments
 	Hadoop 2.3.0      
 
 ##Experiments Data
-Elements in each row of matrix is a random float number from 0 to 5, both martrices are dense. The table below is the info about the experiments data
+When two large-scale matrices multiply, the method used in multiplication refers to the [CARMA](http://www.cs.berkeley.edu/~odedsc/papers/bfsdfs-mm-ipdps13.pdf) algorithm, but unlike the MPI implementation in that paper, implementation on top of Spark cannot avoid shuffle phase, which will influence the performance. Elements in each row of matrix is a random float number from 0 to 5, both martrices are dense. The table below is the info about the experiments data
 <table>
 	<tr>
 		<td><b>Each martrix rows by columns</b></td>
@@ -83,6 +83,91 @@ Below is the result:
 	</tr>
 </table>
 
+-----------------
+
+If the two input matrices are not both large, the method used in multiplication could be broadcast-approach. Here we compare the performance of Marlin to ScaLAPACK(use [SUMMA](https://www.netlib.org/lapack/lawns/lawn96.ps) algorithm), HAMA, single-node R in the same development environment. You can see the performance compariance on three different cases below:
+<table>
+	<tr>
+		<td><b>Matrx dimension</b></td>
+        <td><b>Marlin</b></td>
+		<td><b>SUMMA</b></td>
+		<td><b>HAMA</b></td>
+		<td><b>R</b></td>
+	</tr>
+	<tr>
+		<td>512000x1000x1000</td>
+        <td>5s</td>
+		<td>10.6s</td>
+		<td>1250s</td>
+		<td>148s</td>
+	</tr>
+	<tr>
+		<td>1024000x1000x1000</td>
+        <td>10s</td>
+		<td>20.3s</td>
+		<td>3000s</td>
+		<td>297s</td>
+	</tr>
+	<tr>
+		<td>1536000x1000x1000</td>
+        <td>12s</td>
+		<td>29s</td>
+		<td>NA</td>
+		<td>906s</td>
+	</tr>
+	<tr>
+		<td>2048000x1000x1000</td>
+        <td>13s</td>
+		<td>39s</td>
+		<td>NA</td>
+		<td>3302s</td>
+	</tr>
+	<tr>
+		<td>2560000x1000x1000</td>
+        <td>16s</td>
+		<td>79s</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr></tr>
+	<tr>
+		<td>65536x128x65536</td>
+        <td>7s</td>
+		<td>7s</td>
+		<td>NA</td>
+		<td>1163s</td>
+	</tr>
+	<tr>
+		<td>81920x128x81920</td>
+        <td>8s</td>
+		<td>9.7s</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>98304x128x98304</td>
+        <td>10s</td>
+		<td>15s</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>114688x128x114688</td>
+        <td>13s</td>
+		<td>17s</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>131072x128x131072</td>
+        <td>16s</td>
+		<td>21.4s</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+</table>
+
+![Alt text](./pic/fig.jpg)
 
 When you load DenseVecMatrix from files, we strongly suggest you set `spark.default.parallelism` according to your environment to make sure every executor has 2 or 3 more tasks, especially when doing no so large matrices multiplication.
 
