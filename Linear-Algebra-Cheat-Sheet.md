@@ -14,6 +14,10 @@ Compared to other numerical computing environments, Marlin matrices default to c
         <td>MTUtils.zerosDenVecMatrix(sc, rows, columns)</td>
 	</tr>
 	<tr>
+        <td>Ones matrix</td>
+        <td>MTUtils.onesDenVecMatrix(sc, rows, columns)</td>
+	</tr>
+	<tr>
         <td>Random elements (from 0 to 1) matrix</td>
         <td>MTUtils.randomDenVecMatrix(sc, rows, columns)</td>
 	</tr>
@@ -76,7 +80,6 @@ Currently, these APIs are only suporrted in `DenseVecMatrix` type, parameters `s
 </table>
 
 ## Operations
-
 <table>
 	<tr>
 	<td><b>Operation</b></td>
@@ -111,6 +114,10 @@ Currently, these APIs are only suporrted in `DenseVecMatrix` type, parameters `s
         <td>Element-wise division</td>
 		<td>divide(b: Double) <b>/</b> divideBy(b: Double)</td>
 	</tr>
+	<tr>
+        <td>transpose of matrix</td>
+		<td>transpose()</td>
+	</tr>
 </table>
 
 ## Storage of matrix
@@ -132,3 +139,11 @@ Currently, these APIs are only suporrted in `DenseVecMatrix` type, parameters `s
 If the original matrix is in `DenseVecMatrix` type, then call `saveToFileSystem(path)` method will save the matrix in the DenseVecMatrix text format. The output directory will store these files in which each line may be unordered. You can then call  `MTUtils.loadMatrixFiles(sc, path)` method to create matrix from these files.
 
 On the other hand, if the original matrix is in `BlockMatrix` type, call `saveToFileSystem(path, "blockmatrix")` method will save the matrix in the  BlockMatrix text format. Otherwise, you can call `saveToFileSystem(path)`, it will do another transformation from `BlockMatrix` to `DenseVecMatrix` and store the result in DenseVecMatrix text format. 
+
+## Others
+<table>
+	<tr>
+        <td>print the matrix out to screen, easy usage for developers</td>
+        <td>print()</td>
+	</tr>
+</table>
