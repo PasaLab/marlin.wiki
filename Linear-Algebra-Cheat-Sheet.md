@@ -118,6 +118,18 @@ Currently, these APIs are only suporrted in `DenseVecMatrix` type, parameters `s
         <td>transpose of matrix</td>
 		<td>transpose()</td>
 	</tr>
+        <tr>
+        <td>lu decompose of matrix</td>
+		<td>luDecompose()</td>
+	</tr>
+        <tr>
+        <td>cholesky decompose of matrix</td>
+		<td>choleskyDecompose()</td>
+	</tr>
+        <tr>
+        <td>inverse of matrix</td>
+		<td>inverse()</td>
+	</tr>
 </table>
 
 ## Storage of matrix
